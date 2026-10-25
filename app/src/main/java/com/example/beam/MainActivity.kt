@@ -86,9 +86,16 @@ class MainActivity : ComponentActivity() {
                 val serverUrl by viewModel.serverUrl.collectAsState()
                 val isServerRunning by viewModel.isServerRunning.collectAsState()
 
+                val tmdbMetadata by viewModel.tmdbMetadata.collectAsState()
+                val subtitlesList by viewModel.subtitlesList.collectAsState()
+                val isFetchingSubtitles by viewModel.isFetchingSubtitles.collectAsState()
+                val showRatingPrompt by viewModel.showRatingPrompt.collectAsState()
+
                 // TV Remote Back key navigation handler
                 BackHandler(enabled = true) {
-                    if (showShareQrDialog != null) {
+                    if (showRatingPrompt) {
+                        viewModel.handleRatingAction(com.example.beam.data.repository.PromptAction.LATER)
+                    } else if (showShareQrDialog != null) {
                         viewModel.closeShareQrDialog()
                     } else if (selectedFileForDetail != null) {
                         viewModel.closeFileDetail()
@@ -178,26 +185,65 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
 
-                            // File Details Modal Overlay
+                            // File Details or Home Theater Media Modal Overlay
                             if (selectedFileForDetail != null) {
-                                FileDetailModal(
-                                    item = selectedFileForDetail!!,
-                                    sha256Hash = sha256Hash,
-                                    metadata = selectedFileMetadata,
-                                    onDismiss = { viewModel.closeFileDetail() },
-                                    onOpen = { fileItem -> viewModel.openFileWithSystem(this@MainActivity, fileItem.file) },
-                                    onDelete = { item ->
-                                        viewModel.deleteFile(item)
-                                        viewModel.closeFileDetail()
-                                    },
-                                    onShareQr = { fileItem ->
-                                        val fileUrl = if (serverUrl.isNotBlank()) {
-                                            "${serverUrl.trimEnd('/')}/download?file=${fileItem.name}"
-                                        } else {
-                                            fileItem.file.absolutePath
+                                val item = selectedFileForDetail!!
+                                val isVideo = item.category == FileCategory.VIDEOS ||
+                                        listOf("mp4", "mkv", "avi", "webm", "mov").contains(item.file.extension.lowercase())
+
+                                if (isVideo) {
+                                    com.example.beam.ui.components.HomeTheaterModal(
+                                        item = item,
+                                        tmdbMetadata = tmdbMetadata,
+                                        mediaMetadata = selectedFileMetadata,
+                                        subtitlesList = subtitlesList,
+                                        isFetchingSubtitles = isFetchingSubtitles,
+                                        onDismiss = { viewModel.closeFileDetail() },
+                                        onPlay = { videoItem -> viewModel.openFileWithSystem(this@MainActivity, videoItem.file) },
+                                        onDownloadSubtitle = { sub, videoItem -> viewModel.downloadSubtitleForVideo(sub, videoItem) },
+                                        onDelete = { itemToDelete ->
+                                            viewModel.deleteFile(itemToDelete)
+                                            viewModel.closeFileDetail()
+                                        },
+                                        onShareQr = { fileItem ->
+                                            val fileUrl = if (serverUrl.isNotBlank()) {
+                                                "${serverUrl.trimEnd('/')}/download?file=${fileItem.name}"
+                                            } else {
+                                                fileItem.file.absolutePath
+                                            }
+                                            viewModel.openShareQrDialog(fileUrl)
                                         }
-                                        viewModel.openShareQrDialog(fileUrl)
-                                    }
+                                    )
+                                } else {
+                                    FileDetailModal(
+                                        item = item,
+                                        sha256Hash = sha256Hash,
+                                        metadata = selectedFileMetadata,
+                                        onDismiss = { viewModel.closeFileDetail() },
+                                        onOpen = { fileItem -> viewModel.openFileWithSystem(this@MainActivity, fileItem.file) },
+                                        onDelete = { itemToDelete ->
+                                            viewModel.deleteFile(itemToDelete)
+                                            viewModel.closeFileDetail()
+                                        },
+                                        onShareQr = { fileItem ->
+                                            val fileUrl = if (serverUrl.isNotBlank()) {
+                                                "${serverUrl.trimEnd('/')}/download?file=${fileItem.name}"
+                                            } else {
+                                                fileItem.file.absolutePath
+                                            }
+                                            viewModel.openShareQrDialog(fileUrl)
+                                        }
+                                    )
+                                }
+                            }
+
+                            // Rating & Review Auto Prompt Modal Overlay
+                            if (showRatingPrompt) {
+                                com.example.beam.ui.components.RatingShareDialog(
+                                    onRate = { viewModel.handleRatingAction(com.example.beam.data.repository.PromptAction.RATED) },
+                                    onShare = { viewModel.handleRatingAction(com.example.beam.data.repository.PromptAction.SHARED) },
+                                    onRemindLater = { viewModel.handleRatingAction(com.example.beam.data.repository.PromptAction.LATER) },
+                                    onDismissPermanently = { viewModel.handleRatingAction(com.example.beam.data.repository.PromptAction.DISMISSED_PERMANENTLY) }
                                 )
                             }
 

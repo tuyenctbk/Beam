@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ToggleOff
 import androidx.compose.material.icons.filled.ToggleOn
 import androidx.compose.material.icons.filled.Tv
@@ -93,7 +94,7 @@ fun SettingsScreen(
         // App Info Banner Card
         item {
             TvFocusableCard(
-                onClick = { viewModel.showToast("Beam TV - Version 1.0.2 (Build 2026)") },
+                onClick = { viewModel.showToast("Beam TV - Version 1.1.0 (Build 2026)") },
                 modifier = Modifier.fillMaxWidth(),
                 testTag = "settings_app_info_card"
             ) { isFocused ->
@@ -138,10 +139,56 @@ fun SettingsScreen(
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.version_label, "1.0.2"),
+                            text = stringResource(R.string.version_label, "1.1.0"),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = BeamFocusCyanBright
+                        )
+                    }
+                }
+            }
+        }
+
+        // Setting: Rate & Feedback Card
+        item {
+            TvFocusableCard(
+                onClick = { viewModel.checkRatingPrompt() },
+                modifier = Modifier.fillMaxWidth(),
+                focusBorderColor = BeamAmber,
+                testTag = "settings_rate_review_card"
+            ) { isFocused ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(BeamAmber.copy(alpha = 0.2f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            tint = BeamAmber,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.rate_beam),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = stringResource(R.string.rate_beam_desc),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

@@ -51,6 +51,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs: SharedPreferences = application.getSharedPreferences("beam_tv_prefs", Context.MODE_PRIVATE)
     private val db = AppDatabase.getDatabase(application)
     private val repository = BeamRepository(application, db.transferDao())
+    private val tmdbRepository = com.example.beam.data.repository.TmdbRepository(application)
+    private val openSubtitlesRepository = com.example.beam.data.repository.OpenSubtitlesRepository(application)
+    val ratingPromptManager = com.example.beam.data.repository.RatingPromptManager(application)
 
     val transfers: StateFlow<List<TransferEntity>> = repository.allTransfers
         .stateIn(
@@ -136,6 +139,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _selectedFileMetadata = MutableStateFlow<MediaMetadata?>(null)
     val selectedFileMetadata: StateFlow<MediaMetadata?> = _selectedFileMetadata.asStateFlow()
+
+    private val _tmdbMetadata = MutableStateFlow<com.example.beam.data.model.MovieMetadata?>(null)
+    val tmdbMetadata: StateFlow<com.example.beam.data.model.MovieMetadata?> = _tmdbMetadata.asStateFlow()
+
+    private val _subtitlesList = MutableStateFlow<List<com.example.beam.data.model.SubtitleItem>>(emptyList())
+    val subtitlesList: StateFlow<List<com.example.beam.data.model.SubtitleItem>> = _subtitlesList.asStateFlow()
+
+    private val _isFetchingSubtitles = MutableStateFlow(false)
+    val isFetchingSubtitles: StateFlow<Boolean> = _isFetchingSubtitles.asStateFlow()
+
+    private val _showRatingPrompt = MutableStateFlow(false)
+    val showRatingPrompt: StateFlow<Boolean> = _showRatingPrompt.asStateFlow()
 
     private val _sha256Hash = MutableStateFlow<String?>(null)
     val sha256Hash: StateFlow<String?> = _sha256Hash.asStateFlow()
@@ -320,6 +335,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _selectedFileForDetail.value = item
         _sha256Hash.value = null
         _selectedFileMetadata.value = null
+        _tmdbMetadata.value = null
+        _subtitlesList.value = emptyList()
+
         if (!item.isDirectory) {
             calculateSha256(item.file)
             viewModelScope.launch(Dispatchers.IO) {
@@ -330,6 +348,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 _selectedFileMetadata.value = metadata
             }
+
+            // If it is a video file, fetch TMDB movie metadata & subtitles
+            val isVideo = item.category == FileCategory.VIDEOS ||
+                    listOf("mp4", "mkv", "avi", "webm", "mov").contains(item.file.extension.lowercase())
+            if (isVideo) {
+                viewModelScope.launch(Dispatchers.IO) {
+                    val movieData = tmdbRepository.fetchMovieMetadataForFile(item.name)
+                    _tmdbMetadata.value = movieData
+                }
+                fetchSubtitlesForFile(item.name)
+            }
         }
     }
 
@@ -337,6 +366,53 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _selectedFileForDetail.value = null
         _sha256Hash.value = null
         _selectedFileMetadata.value = null
+        _tmdbMetadata.value = null
+        _subtitlesList.value = emptyList()
+    }
+
+    fun fetchSubtitlesForFile(filename: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _isFetchingSubtitles.value = true
+            val subs = openSubtitlesRepository.searchSubtitles(filename)
+            _subtitlesList.value = subs
+            _isFetchingSubtitles.value = false
+        }
+    }
+
+    fun downloadSubtitleForVideo(subtitle: com.example.beam.data.model.SubtitleItem, videoFileItem: FileItem) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val savedSrt = openSubtitlesRepository.downloadSubtitleToFile(subtitle, videoFileItem.file)
+            if (savedSrt != null) {
+                showToast("Subtitles downloaded: ${savedSrt.name}")
+                if (_selectedCategory.value != null) {
+                    loadCategory(_selectedCategory.value!!)
+                } else {
+                    loadDirectory(_currentDirectory.value)
+                }
+            } else {
+                showToast("Failed to save subtitle file.")
+            }
+        }
+    }
+
+    // --- Rating & Review Prompt Logic ---
+
+    fun checkRatingPrompt() {
+        if (ratingPromptManager.shouldShowPrompt()) {
+            _showRatingPrompt.value = true
+        }
+    }
+
+    fun handleRatingAction(action: com.example.beam.data.repository.PromptAction) {
+        ratingPromptManager.setUserAction(action)
+        _showRatingPrompt.value = false
+        val app = getApplication<Application>()
+        when (action) {
+            com.example.beam.data.repository.PromptAction.RATED -> showToast(app.getString(R.string.toast_auto_history_enabled))
+            com.example.beam.data.repository.PromptAction.SHARED -> openShareQrDialog(serverUrl.value)
+            com.example.beam.data.repository.PromptAction.LATER -> showToast("We will remind you later!")
+            else -> {}
+        }
     }
 
     private fun calculateSha256(file: File) {
@@ -470,6 +546,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val formattedSize = repository.getStorageInfo().formatBytes(sizeBytes)
             showToast(app.getString(R.string.toast_beamed, fileName, formattedSize))
             refreshStorageInfo()
+
+            ratingPromptManager.recordSuccessfulAction()
+            checkRatingPrompt()
 
             if (_selectedCategory.value == FileCategory.DOWNLOADS || _currentDirectory.value.name == "Beam") {
                 loadDirectory(_currentDirectory.value)
