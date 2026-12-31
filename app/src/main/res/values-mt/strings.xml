@@ -216,4 +216,21 @@
     <string name="in_app_share_banner_desc">Għin lil oħrajn jiskopru din l-app fuq Google Play.</string>
     <string name="in_app_share_banner_btn_share">Aqsam</string>
     <string name="in_app_share_banner_btn_not_now">Mhux issa</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Vażett tat-Tip</string>
+    <string name="tip_jar_header">Żomm %1$s B\'Xejn u Mingħajr Reklami</string>
+    <string name="tip_jar_subtitle">Din l-app hija kompletament b\'xejn u mingħajr reklami. It-tips huma 100%% fakultattivi, ipproċessati b\'sigurtà permezz ta\' Google Play, u ma jiftħux karatteristiċi żejda.</string>
+    <string name="tip_jar_tier_small_title">Tip tal-Kafè</string>
+    <string name="tip_jar_tier_small_desc">Grazzi malajr</string>
+    <string name="tip_jar_tier_medium_title">Tip tal-Ikla</string>
+    <string name="tip_jar_tier_medium_desc">Iżomm l-aġġornamenti ġejjin</string>
+    <string name="tip_jar_tier_large_title">Tip ta\' Sostenitur</string>
+    <string name="tip_jar_tier_large_desc">Jappoġġja karatteristiċi ġodda mingħajr reklami</string>
+    <string name="tip_jar_btn_tip">Ħalli Tip</string>
+    <string name="tip_jar_btn_not_now">Mhux issa</string>
+    <string name="tip_jar_btn_dont_ask">Tistaqsix aktar</string>
+    <string name="tip_jar_thank_you_title">Grazzi!</string>
+    <string name="tip_jar_thank_you_desc">L-appoġġ tiegħek jgħin biex %1$s tibqa\' b\'xejn u mingħajr reklami.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing mhux disponibbli bħalissa. Erġa\' pprova aktar tard.</string>
 </resources>
