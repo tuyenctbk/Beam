@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Aġġornament Disponibbli</string>
+    <string name="in_app_update_available_desc">Verżjoni aktar ġdida hija lesta fuq Google Play.</string>
+    <string name="in_app_update_btn_update">Aġġorna Issa</string>
+    <string name="in_app_update_downloading">Niżżel l-aġġornament…</string>
+    <string name="in_app_update_downloading_progress">Niżżel l-aġġornament (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aġġornament Lest biex Jiġi Installat</string>
+    <string name="in_app_update_ready_desc">Erġa\' ibda l-app biex tlesti l-aġġornament.</string>
+    <string name="in_app_update_btn_restart">Erġa\' Ibda</string>
+    <string name="in_app_update_btn_dismiss">Agħlaq</string>
+    <string name="in_app_update_installing">Tinstalla l-aġġornament…</string>
 </resources>

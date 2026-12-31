@@ -1,5 +1,9 @@
 package com.example.beam
 
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.beam.update.InAppUpdateController
+import com.example.beam.update.InAppUpdateHost
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -64,14 +68,28 @@ import com.example.beam.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val themeMode by viewModel.themeMode.collectAsState()
 
             BeamTheme(themeMode = themeMode) {
@@ -297,6 +315,28 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
+    
+            }
+        }
 }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
+    }
 }

@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Pembaruan Tersedia</string>
+    <string name="in_app_update_available_desc">Versi terbaru sudah tersedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Perbarui Sekarang</string>
+    <string name="in_app_update_downloading">Mengunduh pembaruan…</string>
+    <string name="in_app_update_downloading_progress">Mengunduh pembaruan (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Pembaruan Siap Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulai ulang aplikasi untuk menyelesaikan pembaruan.</string>
+    <string name="in_app_update_btn_restart">Mulai Ulang</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang pembaruan…</string>
 </resources>

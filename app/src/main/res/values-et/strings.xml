@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uuendus on saadaval</string>
+    <string name="in_app_update_available_desc">Uuem versioon on Google Plays saadaval.</string>
+    <string name="in_app_update_btn_update">Uuenda kohe</string>
+    <string name="in_app_update_downloading">Uuenduse allalaadimine…</string>
+    <string name="in_app_update_downloading_progress">Uuenduse allalaadimine (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uuendus on installimiseks valmis</string>
+    <string name="in_app_update_ready_desc">Uuenduse lõpuleviimiseks taaskäivita rakendus.</string>
+    <string name="in_app_update_btn_restart">Taaskäivita</string>
+    <string name="in_app_update_btn_dismiss">Sulge</string>
+    <string name="in_app_update_installing">Uuenduse installimine…</string>
 </resources>

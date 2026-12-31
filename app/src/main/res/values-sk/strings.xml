@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Dostupná aktualizácia</string>
+    <string name="in_app_update_available_desc">Na Google Play je pripravená novšia verzia.</string>
+    <string name="in_app_update_btn_update">Aktualizovať teraz</string>
+    <string name="in_app_update_downloading">Sťahovanie aktualizácie…</string>
+    <string name="in_app_update_downloading_progress">Sťahovanie aktualizácie (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aktualizácia pripravená na inštaláciu</string>
+    <string name="in_app_update_ready_desc">Reštartujte aplikáciu na dokončenie aktualizácie.</string>
+    <string name="in_app_update_btn_restart">Reštartovať</string>
+    <string name="in_app_update_btn_dismiss">Zavrieť</string>
+    <string name="in_app_update_installing">Inštalácia aktualizácie…</string>
 </resources>

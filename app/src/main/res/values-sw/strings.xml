@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Sasisho Linapatikana</string>
+    <string name="in_app_update_available_desc">Toleo jipya lipo tayari kwenye Google Play.</string>
+    <string name="in_app_update_btn_update">Sasisha Sasa</string>
+    <string name="in_app_update_downloading">Inapakua sasisho…</string>
+    <string name="in_app_update_downloading_progress">Inapakua sasisho (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Sasisho Tayari Kusakinishwa</string>
+    <string name="in_app_update_ready_desc">Anzisha upya programu ili kukamilisha sasisho.</string>
+    <string name="in_app_update_btn_restart">Anzisha Upya</string>
+    <string name="in_app_update_btn_dismiss">Funga</string>
+    <string name="in_app_update_installing">Inasakinisha sasisho…</string>
 </resources>

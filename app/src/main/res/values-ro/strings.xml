@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualizare disponibilă</string>
+    <string name="in_app_update_available_desc">O versiune mai nouă este disponibilă pe Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizează acum</string>
+    <string name="in_app_update_downloading">Se descarcă actualizarea…</string>
+    <string name="in_app_update_downloading_progress">Se descarcă actualizarea (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualizare gata de instalare</string>
+    <string name="in_app_update_ready_desc">Repornește aplicația pentru a finaliza actualizarea.</string>
+    <string name="in_app_update_btn_restart">Repornește</string>
+    <string name="in_app_update_btn_dismiss">Închide</string>
+    <string name="in_app_update_installing">Se instalează actualizarea…</string>
 </resources>

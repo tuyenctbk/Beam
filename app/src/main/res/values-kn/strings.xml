@@ -191,4 +191,16 @@
     <string name="toast_files_deleted_msg">Deleted %1$d files (%2$s freed)</string>
     <string name="toast_connection_lost_title">Connection Lost</string>
     <string name="toast_connection_lost_msg">Local Wi-Fi disconnected. Beam server paused.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ</string>
+    <string name="in_app_update_available_desc">Google Play ನಲ್ಲಿ ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ.</string>
+    <string name="in_app_update_btn_update">ಈಗಲೇ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
+    <string name="in_app_update_downloading">ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="in_app_update_downloading_progress">ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="in_app_update_ready_desc">ಅಪ್‌ಡೇಟ್ ಪೂರ್ಣಗೊಳಿಸಲು ಆ್ಯಪ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.</string>
+    <string name="in_app_update_btn_restart">ಮರುಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="in_app_update_btn_dismiss">ವಜಾಗೊಳಿಸಿ</string>
+    <string name="in_app_update_installing">ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ…</string>
 </resources>

@@ -1,4 +1,5 @@
 [versions]
+playAppUpdate = "2.1.0"
 agp = "8.7.2"
 kotlin = "2.0.21"
 coreKtx = "1.15.0"
@@ -15,6 +16,8 @@ androidx-test-ext-junit = "1.2.1"
 androidx-test-espresso-core = "3.6.1"
 
 [libraries]
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
 androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidx-test-espresso-core" }
