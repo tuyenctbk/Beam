@@ -203,4 +203,17 @@
     <string name="in_app_update_btn_restart">Qala kabusha</string>
     <string name="in_app_update_btn_dismiss">Vala</string>
     <string name="in_app_update_installing">Ifaka isibuyekezo…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Linganisela lolu hlelo lokusebenza</string>
+    <string name="in_app_rate_desc">Shiya isibuyekezo ku-Google Play</string>
+    <string name="in_app_share_title">Yabelana nomngane</string>
+    <string name="in_app_share_desc">Ncoma lolu hlelo lokusebenza kubangani nomndeni</string>
+    <string name="in_app_share_chooser_title">Yabelana ngohlelo lokusebenza nge-</string>
+    <string name="in_app_share_message">Bheka i-%1$s! Landa ku-Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nKwabelwane nge-%2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Yabelana nomngane</string>
+    <string name="in_app_share_banner_desc">Siza abanye bathole lolu hlelo lokusebenza ku-Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Yabelana</string>
+    <string name="in_app_share_banner_btn_not_now">Hhayi manje</string>
 </resources>

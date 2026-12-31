@@ -22,8 +22,8 @@ android {
         applicationId = "com.soloprono.beam"
         minSdk = 24
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.1.1"
+        versionCode = 6
+        versionName = "1.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -83,6 +83,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.play.review)
+    implementation(libs.play.review.ktx)
     implementation(libs.play.app.update)
     implementation(libs.play.app.update.ktx)
     implementation(libs.androidx.core.ktx)

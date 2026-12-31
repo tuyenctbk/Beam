@@ -1,5 +1,7 @@
 package com.example.beam
 
+import com.example.beam.review.InAppReviewAndShareManager
+
 import androidx.activity.result.contract.ActivityResultContracts
 import com.example.beam.update.InAppUpdateController
 import com.example.beam.update.InAppUpdateHost
@@ -68,6 +70,8 @@ import com.example.beam.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppReviewAndShareManager: InAppReviewAndShareManager
+
     private lateinit var inAppUpdateController: InAppUpdateController
 
     private val inAppUpdateLauncher = registerForActivityResult(
@@ -81,6 +85,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppReviewAndShareManager = InAppReviewAndShareManager(this).also {
+            it.recordAppLaunch()
+        }
         inAppUpdateController = InAppUpdateController(this).also {
             it.attach(inAppUpdateLauncher)
         }

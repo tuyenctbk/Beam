@@ -203,4 +203,17 @@
     <string name="in_app_update_btn_restart">Erġa\' Ibda</string>
     <string name="in_app_update_btn_dismiss">Agħlaq</string>
     <string name="in_app_update_installing">Tinstalla l-aġġornament…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Agħti klassifikazzjoni lil din l-app</string>
+    <string name="in_app_rate_desc">Ħalli reviżjoni fuq Google Play</string>
+    <string name="in_app_share_title">Aqsam ma\' ħabib</string>
+    <string name="in_app_share_desc">Irrakkomanda din l-app lill-ħbieb u l-familja</string>
+    <string name="in_app_share_chooser_title">Aqsam l-app permezz ta\'</string>
+    <string name="in_app_share_message">Iċċekkja %1$s! Niżżilha fuq Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nMaqsum permezz ta\' %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Aqsam ma\' ħabib</string>
+    <string name="in_app_share_banner_desc">Għin lil oħrajn jiskopru din l-app fuq Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Aqsam</string>
+    <string name="in_app_share_banner_btn_not_now">Mhux issa</string>
 </resources>
